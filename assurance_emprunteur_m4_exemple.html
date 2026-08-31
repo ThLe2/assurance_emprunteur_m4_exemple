@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple commenté — « votre demande est refusée »</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 10 <span>/</span> Les assurances emprunteurs — Module 4</div><h1>Exemple commenté — « votre demande est refusée »</h1><p class="sous">Trois lignes de refus, trois articles pour y répondre</p>
+</div></header>
+<div class="wrap">
+
+<div class="carte">
+<div class="enc"><span class="t">LA SITUATION</span>Mme Vasseur a souscrit en mars 2024 un prêt immobilier de 230 000 € sur 22 ans, avec l&#x27;assurance de groupe de sa banque. Sur vos conseils, elle a trouvé un contrat individuel qui lui ferait économiser environ 9 000 € sur la durée. Elle a adressé sa demande de substitution le 3 mars, par courrier recommandé, avec les conditions générales du nouveau contrat. Le 31 mars — vingt jours ouvrés plus tard — elle reçoit ceci :</div>
+<p>Objet : votre demande de changement d&#x27;assurance emprunteur Madame,</p>
+<p>Après examen, nous vous informons que le contrat que vous nous avez transmis ne présente pas un niveau de garantie équivalent à celui de notre contrat. Votre demande est donc refusée.</p>
+<p>Nous restons à votre disposition.</p>
+<p>Elle vous appelle, découragée. Sans vous, elle en resterait là — et c&#x27;est exactement ce que le législateur a voulu éviter. Cliente, montants et courrier fictifs.</p>
+</div>
+<h2>Ce qui ne va pas dans ce refus</h2>
+<h2>Trois manquements en trois lignes</h2>
+<div class="carte">
+<table><thead><tr>
+<th>Le manquement</th>
+<th>Ce que dit le texte</th>
+<th>Le fondement</th>
+</tr></thead><tbody>
+<tr><td>Le refus n&#x27;est pas motivé</td><td>Toute décision de refus est explicite et comporte l&#x27;intégralité des motifs de refus. Elle précise, le cas échéant, garanties manquantes</td><td>Art. L. 313-30 les informations et C. consom.</td></tr>
+<tr><td>Le délai est dépassé</td><td>Le prêteur informe l&#x27;emprunteur de <b>JOURS OUVRÉS</b> à compter de la réception de la demande</td><td>sa décision dans un délai de DIX Art. L. 313-31</td></tr>
+<tr><td>Rien ne permet de corriger</td><td>C&#x27;est la conséquence du premier : un refus qui ne dit pas ce qui manque prive l&#x27;emprunteur de la possibilité de compléter son dossier — ce que le texte interdit précisément</td><td>Art. L. 313-30</td></tr>
+</tbody></table>
+<div class="enc ci"><span class="t">LA FORMULE À RETENIR</span>« Ne présente pas un niveau de garantie équivalent » <b>N&#x27;EST PAS UN MOTIF</b>. C&#x27;est une conclusion. Le texte exige que le prêteur dise <b>QUELLE</b> garantie manque, et sur quel point précis.</div>
+</div>
+<h2>Ce que vous écrivez</h2>
+<h2>Un courrier qui vise trois articles</h2>
+<div class="carte">
+<p>Objet : demande de substitution d&#x27;assurance du 3 mars — refus du 31 mars Madame, Monsieur,</p>
+<p>Nous accusons réception de votre courrier du 31 mars refusant la demande de substitution d&#x27;assurance formée par Mme Vasseur le 3 mars.</p>
+<p>Sur la motivation. L&#x27;article L. 313-30 du code de la consommation dispose que toute décision de refus est explicite et comporte l&#x27;intégralité des motifs de refus, et qu&#x27;elle précise, le cas échéant, les informations et garanties manquantes. Votre courrier se borne à affirmer une absence d&#x27;équivalence sans préciser quelle garantie serait insuffisante, ni sur quel point. Nous vous demandons de nous communiquer ces motifs.</p>
+<p>Sur le délai. L&#x27;article L. 313-31 du même code impose au prêteur de notifier sa décision dans un délai de dix jours ouvrés à compter de la réception de la demande. Ce délai n&#x27;a pas été respecté.</p>
+<p>Sur les conséquences d&#x27;une acceptation. Nous vous rappelons enfin que l&#x27;article L. 313-32 interdit au prêteur, en contrepartie de son acceptation, de modifier le taux du crédit ou les conditions d&#x27;octroi, y compris son mode d&#x27;amortissement.</p>
+<p>Nous vous remercions de nous faire connaître votre position sous dix jours ouvrés.</p>
+<div class="enc"><span class="t">POURQUOI CE COURRIER FONCTIONNE</span>Il ne conteste pas le fond — il n&#x27;affirme pas que l&#x27;équivalence est acquise. Il exige que le refus soit motivé, ce qui est un droit. Deux issues sont alors possibles, et les deux font avancer le dossier : soit la banque motive réellement, et l&#x27;on sait quoi corriger · soit elle ne peut pas motiver, et elle accepte.</div>
+</div>
+<h2>Les deux issues, en pratique</h2>
+<h2>Première issue — la banque motive</h2>
+<div class="carte">
+<p>Elle répond, par exemple, que la garantie incapacité du nouveau contrat comporte une franchise de 180 jours là où son contrat prévoit 90 jours, et que l&#x27;IPP n&#x27;est pas incluse. C&#x27;est une réponse utile, et elle est exploitable : vous retournez vers l&#x27;assureur pour faire ajuster ces deux points — ce qui est précisément ce que permet un contrat individuel, comme nous l&#x27;avons vu au module 3.</p>
+<div class="enc"><span class="t">ET VOUS RECONNAISSEZ LES NOTIONS DU MODULE 2</span>La franchise et la présence de l&#x27;IPP sont exactement les points sur lesquels deux contrats affichant les mêmes sigles peuvent diverger. C&#x27;est là que se joue l&#x27;équivalence — et c&#x27;est l&#x27;objet du module 5.</div>
+</div>
+<h2>Seconde issue — la banque accepte</h2>
+<div class="carte">
+<p>C&#x27;est le cas le plus fréquent lorsque le refus initial n&#x27;était pas fondé. La banque dispose alors de dix jours ouvrés pour modifier le contrat par avenant, en y mentionnant le nouveau TAEG.</p>
+<table><thead><tr>
+<th>Ce que la banque ne peut PAS faire à cette occasion</th>
+<th>Le fondement</th>
+</tr></thead><tbody>
+<tr><td>Facturer l&#x27;avenant</td><td>Art. L. 313-31 — aucun frais supplémentaire</td></tr>
+<tr><td>Modifier le taux du crédit</td><td>Art. L. 313-32</td></tr>
+<tr><td>Modifier les conditions d&#x27;octroi, y compris le mode d&#x27;amortissement</td><td>Art. L. 313-32</td></tr>
+</tbody></table>
+<p>Vérifiez l&#x27;avenant à réception. C&#x27;est le réflexe de la journée 12 : contrôler la concordance entre ce qui a été convenu et ce qui est écrit.</p>
+</div>
+<h2>Ce que ce dossier démontre</h2>
+<div class="carte">
+<table><thead><tr>
+<th>Ce qu&#x27;aurait fait la cliente seule</th>
+<th>Ce que vous faites</th>
+</tr></thead><tbody>
+<tr><td>Lire « refusé » et renoncer</td><td>Vérifier si le refus est valable</td></tr>
+<tr><td>Croire que la banque décide</td><td>Rappeler que le prêteur <b>NE PEUT PAS REFUSER</b> un contrat équivalent : l&#x27;acceptation est la règle</td></tr>
+<tr><td>Ne pas remarquer le délai</td><td>Relever le dépassement des dix jours ouvrés</td></tr>
+<tr><td>Accepter un motif vague</td><td>Exiger l&#x27;intégralité des motifs et les garanties manquantes</td></tr>
+</tbody></table>
+<div class="enc"><span class="t">LE FIL DU MODULE</span>Le droit est acquis, et il est très protecteur. Quatre lois l&#x27;ont construit en douze ans, de la déliaison à la souscription jusqu&#x27;à la résiliation à tout moment.</div>
+<p>Mais un droit que le client ne sait pas invoquer ne vaut rien. Un client seul, face à un refus laconique ou à un silence, renonce. Un intermédiaire qui connaît les textes ne renonce pas — et c&#x27;est très exactement votre valeur ajoutée sur ce sujet.</p>
+<p>Sources vérifiées au 20 août 2026 : code de la consommation, articles L. 313-30 (interdiction de refuser un contrat équivalent ; refus explicite comportant l&#x27;intégralité des motifs et précisant les informations et garanties manquantes) et L. 313-31 (délai de dix jours ouvrés, avenant mentionnant le nouveau TAEG, absence de frais supplémentaires), textes relevés sur Légifrance ; code des assurances, article L. 113-12-2 (résiliation à tout moment). Loi n° 2022-270 du 28 février 2022. Renvois au module 2 (franchise, IPP), au module 3 (garanties ajustables du contrat individuel) et au module 5 (équivalence de garanties). Arrêté du 18 juillet 2022, annexe A, section A.4. <b>RÉSERVE</b> : l&#x27;article L. 313-32, relatif à l&#x27;interdiction de modifier le taux et les conditions d&#x27;octroi, provient de sources concordantes et n&#x27;a pas été lu directement sur le texte — vérifier sa rédaction avant de le citer mot pour mot. Cliente, montants et courriers fictifs ; le modèle de courrier est un support pédagogique et non un acte type.</p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div></body></html>
